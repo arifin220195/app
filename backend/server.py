@@ -24,7 +24,6 @@ db = client[os.environ['DB_NAME']]
 
 # Security setup
 security = HTTPBearer()
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 JWT_SECRET = "school_secret_2024"
 JWT_ALGORITHM = "HS256"
 
@@ -34,10 +33,10 @@ api_router = APIRouter(prefix="/api")
 
 # Helper functions
 def hash_password(password: str) -> str:
-    return pwd_context.hash(password)
+    return hashlib.sha256(password.encode()).hexdigest()
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return pwd_context.verify(plain_password, hashed_password)
+    return hashlib.sha256(plain_password.encode()).hexdigest() == hashed_password
 
 def create_jwt_token(data: dict) -> str:
     return jwt.encode(data, JWT_SECRET, algorithm=JWT_ALGORITHM)
