@@ -25,7 +25,7 @@ db = client[os.environ['DB_NAME']]
 # Security setup
 security = HTTPBearer()
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-JWT_SECRET = "school_management_secret_key_2024"
+JWT_SECRET = "school_secret_2024"
 JWT_ALGORITHM = "HS256"
 
 # Create the main app
